@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const O = window.ORUN, $ = id => document.getElementById(id);
-  const VERSION = '2.7';
+  const VERSION = '2.8';
   const LS = { base: 'orun_base_pack', run: 'orun_run', id: 'orun_identite' };
   let base = null, run = null, cur = 0, gps = { watch: null, fixes: [], last: null }, clockT = null, wake = null, map = null;
 
@@ -84,7 +84,7 @@
     (i.partenaires || []).forEach(p => $('partners').appendChild(partnerRow(p)));
     $('fGroupe').addEventListener('input', saveIdent);
   }
-  /* identité de l'élève : saisie une seule fois sur le portail Applis EPS Élèves, lue ici */
+  /* identité de l'élève : saisie une seule fois sur le portail MesAppsEPS Élève, lue ici */
   let eleve = null;
   async function initEleve() {
     try { eleve = await ELEVE.courant(); } catch (e) { eleve = null; }
@@ -282,7 +282,7 @@
     } catch (e) { $('bMap').innerHTML = '<div class="note" style="padding:12px">Carte indisponible hors ligne.</div>'; }
   }
 
-  /* ---------- Mes Applis EPS (portail élèves) ---------- */
+  /* ---------- MesAppsEPS Prof (portail élèves) ---------- */
   function ligneEps() {
     const s = O.statsRun(run), tt = run.arriveeTs && run.departTs ? Math.round((run.arriveeTs - run.departTs) / 1000) : '';
     const d = new Date(run.departTs), p2 = n => String(n).padStart(2, '0');
@@ -300,7 +300,7 @@
     const el = $('epsStatut'), bt = $('btnExportEps');
     if (!run || !run.arriveeTs) return;
     if (!run.eleveId) { el.textContent = 'ℹ️ Course sans identification : rien n\'est enregistré dans Applis EPS. Identifie-toi sur le portail avant le départ. (Tu peux toujours exporter le fichier OrienRun ci-dessous.)'; bt.disabled = true; return; }
-    try { await EPS.addLigne('orienrun', run.eleveId, ligneEps()); el.textContent = '✅ Course enregistrée sur cet appareil (Applis EPS Élèves). Exporte le fichier .xlsx pour le remettre à ton professeur.'; bt.disabled = false; }
+    try { await EPS.addLigne('orienrun', run.eleveId, ligneEps()); el.textContent = '✅ Course enregistrée sur cet appareil (MesAppsEPS Élève). Exporte le fichier .xlsx pour le remettre à ton professeur.'; bt.disabled = false; }
     catch (e) { el.textContent = '⚠ Enregistrement impossible : ' + e.message; bt.disabled = true; }
   }
   $('btnExportEps').onclick = async () => {
@@ -312,7 +312,7 @@
     } catch (err) { toast('Erreur d\'export : ' + err.message, 5000); }
   };
   $('btnEffacer').onclick = async () => {
-    if (!confirm('⚠ Pense à exporter ton fichier .xlsx avant d\'effacer !\n\nToutes tes courses OrienRun enregistrées sur cet appareil (Applis EPS Élèves) seront supprimées définitivement.')) return;
+    if (!confirm('⚠ Pense à exporter ton fichier .xlsx avant d\'effacer !\n\nToutes tes courses OrienRun enregistrées sur cet appareil (MesAppsEPS Élève) seront supprimées définitivement.')) return;
     const ok = await ELEVE.effacerApp('orienrun'); toast(ok ? 'Données OrienRun effacées.' : 'Aucune donnée OrienRun à effacer.');
     if (ok) { $('epsStatut').textContent = 'Données effacées.'; $('btnExportEps').disabled = true; }
   };
