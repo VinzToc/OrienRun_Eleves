@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const O = window.ORUN, $ = id => document.getElementById(id);
-  const VERSION = '2.8';
+  const VERSION = '2.9';
   const LS = { base: 'orun_base_pack', run: 'orun_run', id: 'orun_identite' };
   let base = null, run = null, cur = 0, gps = { watch: null, fixes: [], last: null }, clockT = null, wake = null, map = null;
 
@@ -89,8 +89,8 @@
   async function initEleve() {
     try { eleve = await ELEVE.courant(); } catch (e) { eleve = null; }
     $('eleveCard').innerHTML = eleve
-      ? '👤 <b>' + esc(eleve.prenom + ' ' + eleve.nom.toUpperCase()) + '</b>' + (eleve.classe ? ' · ' + esc(eleve.classe) : '') + ' <a href="https://vinztoc.github.io/Applis_EPS_Eleves/" style="margin-left:8px;color:var(--c1)">changer</a>'
-      : '⚠ <b>Non identifié</b> · rien ne sera enregistré. <a href="https://vinztoc.github.io/Applis_EPS_Eleves/" style="color:var(--c1)">M\'identifier sur le portail</a>';
+      ? '👤 <b>' + esc(eleve.prenom + ' ' + eleve.nom.toUpperCase()) + '</b>' + (eleve.classe ? ' · ' + esc(eleve.classe) : '') + ' <a href="https://vinztoc.github.io/MesAppsEPS_Eleve/" style="margin-left:8px;color:var(--c1)">changer</a>'
+      : '⚠ <b>Non identifié</b> · rien ne sera enregistré. <a href="https://vinztoc.github.io/MesAppsEPS_Eleve/" style="color:var(--c1)">M\'identifier sur le portail</a>';
     return eleve;
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) initEleve(); });
